@@ -64,13 +64,13 @@ class ViewController: UIViewController, UITableViewDataSource, UISearchBarDelega
             tableVIew.reloadData()
         }
         
-        /*
+        
         override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
             let detailViewController = segue.destination as! DetailViewController
             let indexPath = tableVIew.indexPathForSelectedRow!
             let game = gameList[indexPath.row]
             detailViewController.game = game
             tableVIew.deselectRow(at: indexPath, animated: false)
-        } */
+        }
 }
 
