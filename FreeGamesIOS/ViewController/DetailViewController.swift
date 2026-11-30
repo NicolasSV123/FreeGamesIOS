@@ -47,13 +47,13 @@ class DetailViewController: UIViewController {
         publisherLabel.text = game.publisher
         titleLabel.text = game.title
         descriptionLabel.text = game.description
-        /*
+        
         osLabel.text = game.systemRequirements?.os
         processorLabel.text = game.systemRequirements?.processor
         memoryLabel.text = game.systemRequirements?.memory
         graphicsLabel.text = game.systemRequirements?.graphics
         storageLabel.text = game.systemRequirements?.storage
-         */
+         
     }
     
     @IBAction func showMoreButton(_ sender: UIButton) {

@@ -6,6 +6,7 @@
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="collection view cell content view" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -234,33 +235,178 @@
                                                     </view>
                                                 </subviews>
                                             </stackView>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Description:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OjA-yn-pxH">
-                                                <rect key="frame" x="8" y="397" width="100" height="21"/>
-                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Description:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="OjA-yn-pxH">
+                                                <rect key="frame" x="8" y="397" width="99.666666666666671" height="21"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="21" id="Fhz-AA-5wB"/>
+                                                </constraints>
                                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="5" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TEO-C0-jQ4">
-                                                <rect key="frame" x="8" y="426" width="377" height="21"/>
-                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hQD-sM-0as">
+                                                <rect key="frame" x="251.66666666666663" y="390.33333333333331" width="133.33333333333337" height="34.333333333333314"/>
+                                                <state key="normal" title="Button"/>
+                                                <buttonConfiguration key="configuration" style="plain" image="chevron.down" catalog="system" title="Show more">
+                                                    <fontDescription key="titleFontDescription" type="system" pointSize="17"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="showMoreButton:" destination="WsB-lu-lg5" eventType="touchUpInside" id="cdD-9U-ltb"/>
+                                                </connections>
+                                            </button>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="5" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TEO-C0-jQ4">
+                                                <rect key="frame" x="8" y="426" width="377" height="20.333333333333314"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                                 <nil key="textColor"/>
                                                 <nil key="highlightedColor"/>
                                             </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Screenshots:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GJK-aB-1a3">
+                                                <rect key="frame" x="8" y="454.33333333333331" width="108" height="21"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="21" id="jAK-xn-wj0"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="System requirements:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vop-DV-jZD">
+                                                <rect key="frame" x="8" y="619.33333333333337" width="180.33333333333334" height="20.333333333333371"/>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="LfJ-OI-9FZ">
+                                                <rect key="frame" x="0.0" y="483.33333333333326" width="393" height="128"/>
+                                                <color key="backgroundColor" systemColor="secondarySystemBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="128" id="4cq-zl-5Vf"/>
+                                                </constraints>
+                                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="Mmf-8O-c4v">
+                                                    <size key="itemSize" width="128" height="128"/>
+                                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                                </collectionViewFlowLayout>
+                                                <cells>
+                                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="pbY-aJ-aoU">
+                                                        <rect key="frame" x="0.0" y="0.0" width="127.99999999999997" height="128"/>
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="JmG-Jb-nth">
+                                                            <rect key="frame" x="0.0" y="0.0" width="127.99999999999997" height="128"/>
+                                                            <autoresizingMask key="autoresizingMask"/>
+                                                        </collectionViewCellContentView>
+                                                    </collectionViewCell>
+                                                </cells>
+                                            </collectionView>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="u6V-7L-ymA" userLabel="System Requirements View">
+                                                <rect key="frame" x="0.0" y="639.66666666666663" width="393" height="310"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="OS:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="eqe-Pe-KfO">
+                                                        <rect key="frame" x="8" y="8" width="30" height="21"/>
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Windows 11" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="Y1i-dW-0y5">
+                                                        <rect key="frame" x="8" y="37" width="377" height="21"/>
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Processor:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SXG-lW-p69">
+                                                        <rect key="frame" x="8" y="66" width="88" height="21"/>
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Windows 11" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="Zf5-QO-cyZ">
+                                                        <rect key="frame" x="8" y="95" width="377" height="21"/>
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Memory RAM:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nzg-bI-XSR">
+                                                        <rect key="frame" x="8" y="124" width="115" height="21"/>
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Windows 11" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="veh-tl-sEH">
+                                                        <rect key="frame" x="8" y="153" width="377" height="21"/>
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Graphics:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8gr-eh-kRR">
+                                                        <rect key="frame" x="8" y="182" width="79" height="21"/>
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Windows 11" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="xvE-ZC-cpk">
+                                                        <rect key="frame" x="8" y="211" width="377" height="21"/>
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Storage:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sCj-wB-Pt1">
+                                                        <rect key="frame" x="8" y="240" width="70" height="21"/>
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Windows 11" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumFontSize="9" translatesAutoresizingMaskIntoConstraints="NO" id="9B3-yA-5RR">
+                                                        <rect key="frame" x="8" y="269" width="377" height="21"/>
+                                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                        <nil key="textColor"/>
+                                                        <nil key="highlightedColor"/>
+                                                    </label>
+                                                </subviews>
+                                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="310" id="55L-cx-XZ6"/>
+                                                </constraints>
+                                            </view>
                                         </subviews>
                                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                         <constraints>
                                             <constraint firstItem="gCX-8E-sC9" firstAttribute="top" secondItem="pBb-od-JeC" secondAttribute="bottom" constant="8" id="2Ff-2u-3rO"/>
+                                            <constraint firstItem="hQD-sM-0as" firstAttribute="centerY" secondItem="OjA-yn-pxH" secondAttribute="centerY" id="4SJ-eg-OCv"/>
+                                            <constraint firstItem="TEO-C0-jQ4" firstAttribute="top" secondItem="OjA-yn-pxH" secondAttribute="bottom" constant="8" id="4gM-Xu-yDn"/>
+                                            <constraint firstItem="GJK-aB-1a3" firstAttribute="leading" secondItem="d01-eB-GKw" secondAttribute="leading" constant="8" id="Afy-hA-Wgt"/>
+                                            <constraint firstItem="TEO-C0-jQ4" firstAttribute="leading" secondItem="d01-eB-GKw" secondAttribute="leading" constant="8" id="HW4-iI-Q3v"/>
+                                            <constraint firstItem="GJK-aB-1a3" firstAttribute="top" secondItem="TEO-C0-jQ4" secondAttribute="bottom" constant="8" id="I4j-LG-pgf"/>
+                                            <constraint firstItem="OjA-yn-pxH" firstAttribute="leading" secondItem="d01-eB-GKw" secondAttribute="leading" constant="8" id="IVG-HC-U5r"/>
                                             <constraint firstItem="pBb-od-JeC" firstAttribute="top" secondItem="FHR-ls-DPN" secondAttribute="bottom" constant="8" id="PsM-KL-cUb"/>
                                             <constraint firstAttribute="trailing" secondItem="pBb-od-JeC" secondAttribute="trailing" constant="8" id="SW9-wJ-IEx"/>
                                             <constraint firstItem="pBb-od-JeC" firstAttribute="leading" secondItem="d01-eB-GKw" secondAttribute="leading" constant="8" id="SWN-Uw-Ngn"/>
                                             <constraint firstAttribute="trailing" secondItem="gCX-8E-sC9" secondAttribute="trailing" constant="8" id="Tb0-MY-YaI"/>
+                                            <constraint firstItem="vop-DV-jZD" firstAttribute="top" secondItem="LfJ-OI-9FZ" secondAttribute="bottom" constant="8" id="UIj-Yz-Xjm"/>
+                                            <constraint firstAttribute="trailing" secondItem="u6V-7L-ymA" secondAttribute="trailing" id="VcN-90-Ze4"/>
+                                            <constraint firstItem="u6V-7L-ymA" firstAttribute="leading" secondItem="d01-eB-GKw" secondAttribute="leading" id="b4O-yo-PPE"/>
                                             <constraint firstItem="gCX-8E-sC9" firstAttribute="leading" secondItem="d01-eB-GKw" secondAttribute="leading" constant="8" id="bXX-yC-T57"/>
                                             <constraint firstItem="FHR-ls-DPN" firstAttribute="top" secondItem="d01-eB-GKw" secondAttribute="top" id="bkr-on-quJ"/>
+                                            <constraint firstAttribute="trailing" secondItem="TEO-C0-jQ4" secondAttribute="trailing" constant="8" id="c00-Ac-uYW"/>
+                                            <constraint firstItem="vop-DV-jZD" firstAttribute="leading" secondItem="d01-eB-GKw" secondAttribute="leading" constant="8" id="dvN-PF-QVm"/>
+                                            <constraint firstAttribute="trailing" secondItem="LfJ-OI-9FZ" secondAttribute="trailing" id="fxM-YT-LoT"/>
                                             <constraint firstAttribute="trailing" secondItem="FHR-ls-DPN" secondAttribute="trailing" id="m6w-mh-IQS"/>
+                                            <constraint firstItem="u6V-7L-ymA" firstAttribute="top" secondItem="vop-DV-jZD" secondAttribute="bottom" id="mtL-Pt-6X3"/>
+                                            <constraint firstAttribute="trailing" secondItem="hQD-sM-0as" secondAttribute="trailing" constant="8" id="no2-76-LTk"/>
                                             <constraint firstItem="FHR-ls-DPN" firstAttribute="leading" secondItem="d01-eB-GKw" secondAttribute="leading" id="omK-rI-5QD"/>
                                             <constraint firstAttribute="height" constant="1000" id="uWR-wr-WBc"/>
+                                            <constraint firstItem="LfJ-OI-9FZ" firstAttribute="top" secondItem="GJK-aB-1a3" secondAttribute="bottom" constant="8" id="v9R-8Y-CVv"/>
+                                            <constraint firstItem="OjA-yn-pxH" firstAttribute="top" secondItem="gCX-8E-sC9" secondAttribute="bottom" constant="8" id="vRI-f3-Pyr"/>
+                                            <constraint firstItem="LfJ-OI-9FZ" firstAttribute="leading" secondItem="d01-eB-GKw" secondAttribute="leading" id="xCF-fJ-AGk"/>
                                         </constraints>
                                     </view>
                                 </subviews>
@@ -289,7 +435,12 @@
                     <connections>
                         <outlet property="descriptionLabel" destination="TEO-C0-jQ4" id="Zrh-QU-n0s"/>
                         <outlet property="developerLabel" destination="mJR-B7-dNX" id="6oV-Ab-Ktq"/>
+                        <outlet property="graphicsLabel" destination="xvE-ZC-cpk" id="3on-pa-OXT"/>
+                        <outlet property="memoryLabel" destination="veh-tl-sEH" id="bp0-Dy-Mho"/>
+                        <outlet property="osLabel" destination="Y1i-dW-0y5" id="LvO-P2-nIA"/>
+                        <outlet property="processorLabel" destination="Zf5-QO-cyZ" id="gAo-sD-CWr"/>
                         <outlet property="publisherLabel" destination="Zz7-SC-Kjf" id="ZN6-pW-mWE"/>
+                        <outlet property="storageLabel" destination="9B3-yA-5RR" id="pMp-7E-ycF"/>
                         <outlet property="thumbnailImageView" destination="FHR-ls-DPN" id="aob-EC-Lbz"/>
                         <outlet property="titleLabel" destination="pBb-od-JeC" id="OXN-Wi-Byf"/>
                     </connections>
@@ -300,6 +451,7 @@
         </scene>
     </scenes>
     <resources>
+        <image name="chevron.down" catalog="system" width="128" height="75"/>
         <image name="desktopcomputer" catalog="system" width="128" height="104"/>
         <image name="photo" catalog="system" width="128" height="97"/>
         <namedColor name="AccentColor">
