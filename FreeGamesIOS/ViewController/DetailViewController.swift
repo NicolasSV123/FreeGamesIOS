@@ -7,7 +7,7 @@
 
 import UIKit
 
-class DetailViewController: UIViewController {
+class DetailViewController: UIViewController, UICollectionViewDataSource {
     
     var game: Game!
     
@@ -16,6 +16,8 @@ class DetailViewController: UIViewController {
     @IBOutlet weak var developerLabel: UILabel!
     @IBOutlet weak var publisherLabel: UILabel!
     @IBOutlet weak var descriptionLabel: UILabel!
+    
+    @IBOutlet weak var screenshotsCollectionView: UICollectionView!
     
     @IBOutlet weak var osLabel: UILabel!
     @IBOutlet weak var processorLabel: UILabel!
@@ -26,6 +28,8 @@ class DetailViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        screenshotsCollectionView.dataSource = self
         
         // Do any additional setup after loading the view.
         
@@ -47,6 +51,7 @@ class DetailViewController: UIViewController {
         publisherLabel.text = game.publisher
         titleLabel.text = game.title
         descriptionLabel.text = game.description
+        screenshotsCollectionView.reloadData()
         
         osLabel.text = game.systemRequirements?.os
         processorLabel.text = game.systemRequirements?.processor
@@ -54,6 +59,17 @@ class DetailViewController: UIViewController {
         graphicsLabel.text = game.systemRequirements?.graphics
         storageLabel.text = game.systemRequirements?.storage
          
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
+        return game.screenshots?.count ?? 0
+    }
+    
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "Screenshot Cell", for: indexPath) as! ScreenshotViewCell
+        let screenshot = game.screenshots![indexPath.row]
+        cell.configure(with: screenshot)
+        return cell
     }
     
     @IBAction func showMoreButton(_ sender: UIButton) {
@@ -71,5 +87,18 @@ class DetailViewController: UIViewController {
             }
         }
     }
+    
+    @IBAction func playButtonClicked(_ sender: Any) {
+        if let url = URL(string: game.gameUrl), UIApplication.shared.canOpenURL(url){
+            UIApplication.shared.open(url)
+        }
+    }
+    
+    
+    @IBAction func shareButtonClicked(_ sender: Any) {
+        let text = "Look what game is free: \(game.profileUrl)"
+        
+    }
+    
 }
 

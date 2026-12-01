@@ -282,17 +282,39 @@
                                                     <constraint firstAttribute="height" constant="128" id="4cq-zl-5Vf"/>
                                                 </constraints>
                                                 <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="Mmf-8O-c4v">
-                                                    <size key="itemSize" width="128" height="128"/>
+                                                    <size key="itemSize" width="227" height="128"/>
                                                     <size key="headerReferenceSize" width="0.0" height="0.0"/>
                                                     <size key="footerReferenceSize" width="0.0" height="0.0"/>
-                                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                                    <inset key="sectionInset" minX="0.0" minY="4" maxX="0.0" maxY="4"/>
                                                 </collectionViewFlowLayout>
                                                 <cells>
-                                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="pbY-aJ-aoU">
-                                                        <rect key="frame" x="0.0" y="0.0" width="127.99999999999997" height="128"/>
+                                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="Screenshot Cell" id="pbY-aJ-aoU" customClass="ScreenshotViewCell" customModule="FreeGamesIOS" customModuleProvider="target">
+                                                        <rect key="frame" x="0.0" y="4" width="227" height="128"/>
                                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="JmG-Jb-nth">
-                                                            <rect key="frame" x="0.0" y="0.0" width="127.99999999999997" height="128"/>
+                                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="JmG-Jb-nth" customClass="ScreenshotViewCell" customModule="FreeGamesIOS" customModuleProvider="target">
+                                                            <rect key="frame" x="0.0" y="0.0" width="227" height="128"/>
+                                                            <autoresizingMask key="autoresizingMask"/>
+                                                            <subviews>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="9qB-Gp-Uge">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="227" height="128"/>
+                                                                </imageView>
+                                                            </subviews>
+                                                            <constraints>
+                                                                <constraint firstItem="9qB-Gp-Uge" firstAttribute="leading" secondItem="JmG-Jb-nth" secondAttribute="leading" id="Cqj-m2-WQa"/>
+                                                                <constraint firstItem="9qB-Gp-Uge" firstAttribute="top" secondItem="JmG-Jb-nth" secondAttribute="top" id="NZj-Fc-oJI"/>
+                                                                <constraint firstAttribute="trailing" secondItem="9qB-Gp-Uge" secondAttribute="trailing" id="XcW-iy-Fzi"/>
+                                                                <constraint firstAttribute="bottom" secondItem="9qB-Gp-Uge" secondAttribute="bottom" id="jya-wl-yoS"/>
+                                                            </constraints>
+                                                        </collectionViewCellContentView>
+                                                        <size key="customSize" width="227" height="128"/>
+                                                        <connections>
+                                                            <outlet property="imageView" destination="9qB-Gp-Uge" id="1bS-Kx-WUf"/>
+                                                        </connections>
+                                                    </collectionViewCell>
+                                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="a57-1E-EEN">
+                                                        <rect key="frame" x="237" y="68" width="0.0" height="0.0"/>
+                                                        <autoresizingMask key="autoresizingMask"/>
+                                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" ambiguous="YES" insetsLayoutMarginsFromSafeArea="NO" id="3wi-PO-cI6">
                                                             <autoresizingMask key="autoresizingMask"/>
                                                         </collectionViewCellContentView>
                                                     </collectionViewCell>
@@ -420,14 +442,32 @@
                                 <viewLayoutGuide key="contentLayoutGuide" id="Rtf-ki-cbS"/>
                                 <viewLayoutGuide key="frameLayoutGuide" id="qjT-1R-mEx"/>
                             </scrollView>
+                            <toolbar opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ehH-gM-01P">
+                                <rect key="frame" x="0.0" y="1222" width="393" height="44"/>
+                                <items>
+                                    <barButtonItem title="Play" style="done" id="5nh-px-qfe">
+                                        <connections>
+                                            <action selector="playButtonClicked:" destination="WsB-lu-lg5" id="C29-bh-Dkj"/>
+                                        </connections>
+                                    </barButtonItem>
+                                    <barButtonItem title="Share" image="square.and.arrow.up" catalog="system" id="k0p-13-OnJ">
+                                        <connections>
+                                            <action selector="shareButtonClicked:" destination="WsB-lu-lg5" id="bp6-8o-zQL"/>
+                                        </connections>
+                                    </barButtonItem>
+                                </items>
+                            </toolbar>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="eaM-ee-sVC"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="ehH-gM-01P" firstAttribute="trailing" secondItem="eaM-ee-sVC" secondAttribute="trailing" id="4SY-rJ-cfi"/>
                             <constraint firstAttribute="trailing" secondItem="0Ul-h5-9kt" secondAttribute="trailing" id="6tf-PY-Dtd"/>
                             <constraint firstAttribute="bottom" secondItem="0Ul-h5-9kt" secondAttribute="bottom" id="99l-yD-Yir"/>
                             <constraint firstItem="0Ul-h5-9kt" firstAttribute="leading" secondItem="yzn-DZ-hQe" secondAttribute="leading" id="9cK-y8-R7m"/>
                             <constraint firstItem="0Ul-h5-9kt" firstAttribute="top" secondItem="yzn-DZ-hQe" secondAttribute="top" id="O9O-GQ-NMu"/>
+                            <constraint firstItem="ehH-gM-01P" firstAttribute="bottom" secondItem="eaM-ee-sVC" secondAttribute="bottom" id="VR9-Mc-xYf"/>
+                            <constraint firstItem="ehH-gM-01P" firstAttribute="leading" secondItem="eaM-ee-sVC" secondAttribute="leading" id="wuS-sc-Zpu"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="3Bb-3p-HYV"/>
@@ -440,6 +480,7 @@
                         <outlet property="osLabel" destination="Y1i-dW-0y5" id="LvO-P2-nIA"/>
                         <outlet property="processorLabel" destination="Zf5-QO-cyZ" id="gAo-sD-CWr"/>
                         <outlet property="publisherLabel" destination="Zz7-SC-Kjf" id="ZN6-pW-mWE"/>
+                        <outlet property="screenshotsCollectionView" destination="LfJ-OI-9FZ" id="jeb-Kr-uYN"/>
                         <outlet property="storageLabel" destination="9B3-yA-5RR" id="pMp-7E-ycF"/>
                         <outlet property="thumbnailImageView" destination="FHR-ls-DPN" id="aob-EC-Lbz"/>
                         <outlet property="titleLabel" destination="pBb-od-JeC" id="OXN-Wi-Byf"/>
@@ -454,6 +495,7 @@
         <image name="chevron.down" catalog="system" width="128" height="75"/>
         <image name="desktopcomputer" catalog="system" width="128" height="104"/>
         <image name="photo" catalog="system" width="128" height="97"/>
+        <image name="square.and.arrow.up" catalog="system" width="107" height="128"/>
         <namedColor name="AccentColor">
             <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
